@@ -23,6 +23,13 @@ void Item::decrementCount(int amountUsed) {
     count -= amountUsed;
 }
 
+void Item::incrementCount(int addition) {
+    if (addition <= 0)
+        return;
+
+    count += addition;
+}
+
 std::string Item::getDescription() const {
     return description;
 }

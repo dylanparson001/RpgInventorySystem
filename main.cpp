@@ -22,9 +22,10 @@ int main() {
 
     itemManager.addItem(firstConsumable2);
 
+
     itemManager.sortItemsByType();
 
-    itemManager.useItem(firstConsumable);
+    itemManager.useItem("Potion");
 
     const std::vector<std::shared_ptr<Item> > itemList = itemManager.getItems();
 

@@ -25,6 +25,7 @@ public:
 
     void decrementCount(int amountUsed = 1);
 
+    void incrementCount(int addition = 1);
 
 
 };
