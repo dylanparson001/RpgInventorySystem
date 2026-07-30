@@ -3,8 +3,8 @@
 // Created by dylan on 7/25/26.
 //
 
-Consumable::Consumable(std::string name, std::string description, const int count) : Item(std::move(name), std::move(description), count)  {
-
+Consumable::Consumable(std::string name, std::string description, const int count, const int value)
+    : Item(std::move(name), std::move(description), count, value) {
 }
 
 std::string Consumable::getName() const {
@@ -22,10 +22,13 @@ int Consumable::getCount() const {
 ConsumableType Consumable::getType() const {
     return type;
 }
+
 int Consumable::getValue() const {
     return value;
 }
 
 void Consumable::useEffect() {
     decrementCount();
+
+    // Do something
 }

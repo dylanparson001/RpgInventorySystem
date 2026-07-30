@@ -2,51 +2,46 @@
 
 #include "include/RpgInventorySystem/Managers/ItemManager.h"
 #include "include/RpgInventorySystem/Models/Consumable.h"
+#include "include/RpgInventorySystem/Models/KeyItem.h"
 
 // TIP To <b>Run</b> code, press <shortcut actionId="Run"/> or click the <icon src="AllIcons.Actions.Execute"/> icon in the gutter.
 
 int main() {
-    auto firstConsumable = std::make_shared<Consumable>
-            ("Potion", "Heals part member for 30 HP", 5);
+    // TODO: Item names, descriptions, etc will need to be moved to external file, ie json to make changes
+    // without making a new build
+    const auto firstConsumable = std::make_shared<Consumable>
+            ("Potion", "Heals party member for 30 HP", 5, 25);
 
-    auto firstConsumable1 = std::make_shared<Consumable>
-            ("Hi-Potion", "Heals part member for 30 HP", 5);
-
-    auto firstConsumable2 = std::make_shared<Consumable>
-            ("Mega-Potion", "Heals part member for 30 HP", 5);
+    const auto firstConsumable1 = std::make_shared<KeyItem>
+            ("Hi-Potion", "Heals party member for 50 HP", 5);
+    const auto firstConsumable2 = std::make_shared<Consumable>
+            ("Mega-Potion", "Heals party member for 80 HP", 5);
 
     ItemManager itemManager;
 
     itemManager.addItem(firstConsumable);
     itemManager.addItem(firstConsumable1);
-
     itemManager.addItem(firstConsumable2);
 
+    const auto firstItem = std::dynamic_pointer_cast<Consumable>(itemManager.getItemMap().begin()->second);
 
-    itemManager.sortItemsByType();
+    if (firstItem) {
+        const auto itemValue = firstItem->getValue();
+        std::cout << "This " << firstItem->getName() << " is worth: " << itemValue << std::endl;
+    }
+
+
+    const auto sortedList = itemManager.getSortedList();
 
     itemManager.useItem("Potion");
 
-    const std::vector<std::shared_ptr<Item> > itemList = itemManager.getItems();
+    const auto itemMap = itemManager.getItemMap();
 
 
-    for (std::shared_ptr<Item> const &item: itemList) {
+    for (const auto &item: sortedList) {
         std::cout << item->getName() << " Count: " << item->getCount() << std::endl;
     }
 
 
-
-    /*    const std::string name = firstConsumable->getName();
-
-        int count = firstConsumable->getCount();
-
-
-        std::cout << name << " Count: " << firstConsumable->getCount() << std::endl;
-        firstConsumable->useEffect();
-
-        std::cout << name << " Count: " << firstConsumable->getCount() << std::endl;
-
-        */
-    return 0;
     // TIP See CLion help at <a href="https://www.jetbrains.com/help/clion/">jetbrains.com/help/clion/</a>. Also, you can try interactive lessons for CLion by selecting 'Help | Learn IDE Features' from the main menu.
 }

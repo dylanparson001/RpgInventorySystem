@@ -13,4 +13,6 @@ add_executable(RpgInventorySystem main.cpp
         include/RpgInventorySystem/Managers/ItemManager.h
         src/Managers/ItemManager.cpp
         include/RpgInventorySystem/Enums/ItemTypes.h
+        include/RpgInventorySystem/Constants/ItemNameConstants.h
+        include/RpgInventorySystem/Constants/ItemDescriptionConstants.h
 )

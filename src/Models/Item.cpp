@@ -6,9 +6,13 @@
 
 #include "../../include/RpgInventorySystem/Models/Item.h"
 
-Item::Item(std::string name, std::string description, const int count = 0) : name(std::move(name)),
-                                                                             description(std::move(description)),
-                                                                             count(count) {
+#include <iostream>
+#include <ostream>
+
+Item::Item(std::string name, std::string description, const int count = 0, int value = 0) : name(std::move(name)),
+    description(std::move(description)),
+    count(count),
+    value(value) {
 }
 
 
@@ -29,6 +33,10 @@ void Item::incrementCount(int addition) {
 
     count += addition;
 }
+
+void Item::useEffect() {
+}
+
 
 std::string Item::getDescription() const {
     return description;

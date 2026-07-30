@@ -9,27 +9,24 @@
 
 #include "../../include/RpgInventorySystem/Models/Consumable.h"
 
-
+// Private methods
 std::shared_ptr<Item> ItemManager::getItemFromList(const std::shared_ptr<Item> &item) {
-    const auto it = std::ranges::find_if(itemList.begin(), itemList.end(),
-                                         [&](const std::shared_ptr<Item> &itemPtr) { return itemPtr == item; });
+    auto it = itemList.find(item->getName());
+
 
     if (it == itemList.end())
         return nullptr;
 
-    return *it;
+    return it->second;
 }
 
 std::shared_ptr<Item> ItemManager::getItemByName(const std::string itemName) {
-    const auto it = std::ranges::find_if(itemList.begin(), itemList.end(),
-                                         [&](const std::shared_ptr<Item> &itemPtr) {
-                                             return itemPtr->getName() == itemName;
-                                         });
+    const auto it = itemList.find(itemName);
 
     if (it == itemList.end())
         return nullptr;
 
-    return *it;
+    return it->second;
 }
 
 
@@ -37,25 +34,35 @@ bool ItemManager::compareItemNamesAlphabetically(const std::shared_ptr<Item> &a,
     return a->getName() < b->getName();
 }
 
-std::vector<std::shared_ptr<Item> > const &ItemManager::getItems() const {
+// Public Methods
+std::map<std::string, std::shared_ptr<Item> > const &ItemManager::getItemMap() const {
     return itemList;
 }
 
-void ItemManager::sortItemsByType() {
-    std::ranges::sort(itemList, compareItemNamesAlphabetically);
+std::vector<std::shared_ptr<Item>> ItemManager::getSortedList() {
+    std::vector<std::shared_ptr<Item>> itemVector;
+
+    for (auto const& [key, value] : itemList) {
+        itemVector.push_back(value);
+    }
+
+    std::ranges::sort(itemVector, compareItemNamesAlphabetically);
+
+    return itemVector;
 }
+
 
 void ItemManager::addItem(const std::shared_ptr<Item> &item) {
     auto newItemName = item->getName();
 
-    std::shared_ptr<Item> existingItem = getItemByName(newItemName);
+    const std::shared_ptr<Item> existingItem = getItemByName(newItemName);
 
-    if (existingItem == nullptr) {
-        itemList.push_back(item);
+    if (existingItem != nullptr) {
+        existingItem->incrementCount();
         return;
     }
 
-    existingItem->incrementCount();
+    itemList.insert(std::make_pair(newItemName, item));
 }
 
 void ItemManager::useItem(const std::string &itemName) {
@@ -69,19 +76,27 @@ void ItemManager::useItem(const std::string &itemName) {
     itemFromList->decrementCount();
 
     if (itemFromList->getCount() <= 0) {
-        discardItem(itemFromList);
+        discardItem(itemName);
     }
 }
 
 
-void ItemManager::discardItem(const std::shared_ptr<Item> &item) {
+void ItemManager::discardItem(const std::string &itemName, int amountToDiscard) {
+    const std::shared_ptr<Item> itemFromList = getItemByName(itemName);
+
+    if (itemFromList == nullptr) {
+        return;
+    }
+
+    itemFromList->decrementCount(amountToDiscard);
 }
 
-void ItemManager::sellItem(const std::shared_ptr<Item> &item) {
-}
+void ItemManager::sellItem(const std::string &itemName, int amountToSell) {
+    const std::shared_ptr<Item> itemFromList = getItemByName(itemName);
 
-// void ItemManager::removeItem(const std::shared_ptr<Item>& item) {
-//
-//
-//     itemList.erase(std::remove(itemList.begin(), itemList.end(), item));
-// }
+    if (itemFromList == nullptr) {
+        return;
+    }
+    itemFromList->decrementCount(amountToSell);
+    // TODO: get gold value and return
+}

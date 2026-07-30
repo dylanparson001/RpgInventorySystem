@@ -11,22 +11,24 @@ private :
     std::string name;
     std::string description;
     int count = 0;
-
+    int value = 0;
 
 
 
 public:
-    Item(std::string name, std::string description, int count);
+    virtual ~Item() = default;
+
+    Item(std::string name, std::string description, int count, int value);
 
 
-    [[nodiscard]] std::string getName() const;
-    [[nodiscard]]  std::string getDescription() const;
-    [[nodiscard]]  int getCount() const;
+    [[nodiscard]] virtual std::string getName() const;
+    [[nodiscard]] virtual std::string getDescription() const;
+    [[nodiscard]] virtual int getCount() const;
 
     void decrementCount(int amountUsed = 1);
 
     void incrementCount(int addition = 1);
-
+    virtual void useEffect();
 
 };
 

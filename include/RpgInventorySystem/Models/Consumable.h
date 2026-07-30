@@ -13,16 +13,16 @@ private:
     ConsumableType type = ConsumableType::Healing;
 
 public:
-    Consumable(std::string name, std::string description, int count = 0);
+    Consumable(std::string name, std::string description, int count = 0, int value = 0);
 
-    [[nodiscard]] std::string getName() const;
-    [[nodiscard]] std::string getDescription() const;
-    [[nodiscard]] int getCount() const;
+    [[nodiscard]] std::string getName() const override;
+    [[nodiscard]] std::string getDescription() const override;
+    [[nodiscard]] int getCount() const override;
     [[nodiscard]] int getValue() const;
 
     [[nodiscard]] ConsumableType getType() const;
 
-    void useEffect();
+    void useEffect() override;
 };
 
 
